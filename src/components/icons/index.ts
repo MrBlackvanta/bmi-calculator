@@ -1,0 +1,9 @@
+export { default as AgeIcon } from "./age-icon";
+export { default as EatingIcon } from "./eating-icon";
+export { default as ExerciseIcon } from "./exercise-icon";
+export { default as GenderIcon } from "./gender-icon";
+export { default as Logo } from "./logo";
+export { default as MuscleIcon } from "./muscle-icon";
+export { default as PregnancyIcon } from "./pregnancy-icon";
+export { default as RaceIcon } from "./race-icon";
+export { default as SleepIcon } from "./sleep-icon";
