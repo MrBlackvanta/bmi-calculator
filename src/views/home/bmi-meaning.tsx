@@ -1,5 +1,6 @@
 import manEating2x from "@/assets/images/man-eating-2x.webp";
 import manEating from "@/assets/images/man-eating.webp";
+import HealthTips from "./health-tips";
 
 export default function BmiMeaning() {
   return (
@@ -32,6 +33,7 @@ export default function BmiMeaning() {
           </p>
         </div>
       </div>
+      <HealthTips />
     </section>
   );
 }

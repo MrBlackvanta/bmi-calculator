@@ -75,6 +75,10 @@
   @apply absolute inset-x-0 top-0 -z-10 h-162.25 rounded-b-panel bg-linear-102/srgb from-white via-glaze to-sky md:h-160 md:bg-linear-114/srgb xl:right-auto xl:h-184.25 xl:w-[calc(50%+17.625rem)] xl:bg-linear-116/srgb;
 }
 
+@utility v-tips-backdrop {
+  @apply bg-linear-99/srgb from-white via-glaze/25 to-sky/25 md:bg-linear-119/srgb xl:rounded-panel xl:bg-linear-142/srgb;
+}
+
 @utility v-radio {
   @apply grid size-7.75 shrink-0 cursor-pointer appearance-none place-items-center rounded-full border border-muted bg-white group-hover/unit:border-brand checked:border-transparent checked:bg-halo motion-safe:transition-[background-color,border-color] forced-colors:checked:border-[Highlight];
 
