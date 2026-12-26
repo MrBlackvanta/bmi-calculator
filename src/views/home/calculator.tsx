@@ -3,8 +3,6 @@
 import {
   assessBody,
   BLANK_MEASUREMENTS,
-  ENTER_MS,
-  EXIT_MS,
   LIMIT_MESSAGES,
   type Measure,
   measurementsReducer,
@@ -17,18 +15,9 @@ import SettledStatus from "./settled-status";
 import UnitPicker from "./unit-picker";
 import { useEarlyAnswers } from "./use-early-answers";
 import { useGlidingRow } from "./use-gliding-row";
-import { useShownUnit } from "./use-shown-unit";
+import { fieldsTiming, useShownUnit } from "./use-shown-unit";
 
 const MEASURES: readonly Measure[] = ["height", "weight"];
-
-function fieldsTiming(isGrowing: boolean) {
-  const oldFieldsAreLeaving = "replaced" in document.documentElement.dataset;
-
-  return {
-    duration: ENTER_MS,
-    delay: !isGrowing && oldFieldsAreLeaving ? EXIT_MS : 0,
-  };
-}
 
 export default function Calculator() {
   const [measurements, dispatch] = useReducer(

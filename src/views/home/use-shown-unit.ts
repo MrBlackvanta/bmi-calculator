@@ -1,4 +1,4 @@
-import { prefersReducedMotion, type Unit } from "@/lib";
+import { ENTER_MS, EXIT_MS, prefersReducedMotion, type Unit } from "@/lib";
 import { useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -20,6 +20,15 @@ function replaceFields(unit: Unit, update: () => void) {
     flushSync(update);
   });
   ready.catch(() => undefined);
+}
+
+export function fieldsTiming(isGrowing: boolean) {
+  const oldFieldsAreLeaving = "replaced" in document.documentElement.dataset;
+
+  return {
+    duration: ENTER_MS,
+    delay: !isGrowing && oldFieldsAreLeaving ? EXIT_MS : 0,
+  };
 }
 
 export function useShownUnit(unit: Unit) {

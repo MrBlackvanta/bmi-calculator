@@ -13,13 +13,13 @@ function panelTiming(isGrowing: boolean) {
 
 export default function ResultPanel({ assessment, unit }: ResultPanelProps) {
   const rowRef = useRef<HTMLDivElement>(null);
-  const [history, setHistory] = useState({ hasResult: false, results: 0 });
+  const [seen, setSeen] = useState({ hasResult: false, results: 0 });
   const hasResult = assessment !== null;
 
-  if (hasResult !== history.hasResult) {
-    setHistory({
+  if (hasResult !== seen.hasResult) {
+    setSeen({
       hasResult,
-      results: history.results + Number(hasResult),
+      results: seen.results + Number(hasResult),
     });
   }
 
@@ -41,10 +41,10 @@ export default function ResultPanel({ assessment, unit }: ResultPanelProps) {
               <p className="mt-2 text-heading xl:text-display">
                 <span
                   className="v-count-up"
-                  data-counts={history.results === 1 || undefined}
+                  data-counts={seen.results === 1 || undefined}
                   style={
                     {
-                      "--tenths": Math.round(Number(assessment.bmi) * 10),
+                      "--tenths": assessment.bmiInTenths,
                     } as React.CSSProperties
                   }
                 >
@@ -60,7 +60,7 @@ export default function ResultPanel({ assessment, unit }: ResultPanelProps) {
           </div>
         ) : (
           <div
-            data-returns={history.results > 0 || undefined}
+            data-returns={seen.results > 0 || undefined}
             className="self-start data-returns:v-fade-in"
           >
             <p className="text-title">Welcome!</p>

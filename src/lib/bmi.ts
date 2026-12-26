@@ -2,7 +2,7 @@ import { kgToPounds, POUNDS_PER_STONE, type Unit } from "./units";
 
 export type Body = { heightCm: number; weightKg: number };
 
-export type WeightClass = "underweight" | "healthy" | "overweight" | "obese";
+type WeightClass = "underweight" | "healthy" | "overweight" | "obese";
 
 const nonBreakingSpace = String.fromCharCode(0xa0);
 
@@ -54,6 +54,7 @@ export function assessBody({ heightCm, weightKg }: Body, unit: Unit) {
 
   return {
     bmi: bmi.toFixed(1),
+    bmiInTenths: Math.round(bmi * 10),
     weightClass: WEIGHT_CLASS_WORDS[classifyBmi(bmi)],
     healthyWeight: formatHealthyWeight(heightCm, unit),
   };

@@ -102,17 +102,21 @@ describe("formatHealthyWeight", () => {
 
 describe("assessBody", () => {
   it.each([
-    [50, "14.6", "underweight"],
-    [80, "23.4", "a healthy weight"],
-    [100, "29.2", "overweight"],
-    [120, "35.1", "obese"],
-  ])("describes 185 cm and %d kg", (weightKg, bmi, weightClass) => {
-    expect(assessBody({ heightCm: 185, weightKg }, "metric")).toEqual({
-      bmi,
-      weightClass,
-      healthyWeight: "63.3kgs - 85.2kgs",
-    });
-  });
+    [50, "14.6", 146, "underweight"],
+    [80, "23.4", 234, "a healthy weight"],
+    [100, "29.2", 292, "overweight"],
+    [120, "35.1", 351, "obese"],
+  ])(
+    "describes 185 cm and %d kg",
+    (weightKg, bmi, bmiInTenths, weightClass) => {
+      expect(assessBody({ heightCm: 185, weightKg }, "metric")).toEqual({
+        bmi,
+        bmiInTenths,
+        weightClass,
+        healthyWeight: "63.3kgs - 85.2kgs",
+      });
+    },
+  );
 
   it("keeps the decimal of a whole score", () => {
     expect(assessBody({ heightCm: 200, weightKg: 100 }, "metric").bmi).toBe(
