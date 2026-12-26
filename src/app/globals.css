@@ -65,10 +65,20 @@
 
   --shadow-*: initial;
   --shadow-card: 1rem 2rem 3.5rem rgb(143 174 207 / 0.25);
+
+  --ease-settle: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: var(--ease-settle);
 }
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@property --tenths {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
 }
 
 @utility v-hero-gradient {
@@ -94,8 +104,12 @@
 @utility v-radio {
   @apply grid size-7.75 shrink-0 cursor-pointer appearance-none place-items-center rounded-full border border-muted bg-white group-hover/unit:border-brand checked:border-transparent checked:bg-halo motion-safe:transition-[background-color,border-color] forced-colors:checked:border-[Highlight];
 
+  &::before {
+    @apply size-3.75 scale-0 rounded-full bg-brand content-[""] forced-color-adjust-none motion-safe:transition-[scale];
+  }
+
   &:checked::before {
-    @apply size-3.75 rounded-full bg-brand content-[""] forced-color-adjust-none;
+    @apply scale-100 motion-safe:duration-240;
   }
 }
 
@@ -107,7 +121,69 @@
   @apply w-full min-w-0 bg-transparent text-ink caret-brand placeholder:text-muted focus-visible:outline-transparent;
 }
 
+@utility v-fields {
+  :root[data-leaving] & {
+    view-transition-name: fields;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-direction] & {
+      animation: v-slide-in 240ms var(--ease-settle) backwards;
+    }
+
+    :root[data-replaced] & {
+      animation-delay: 80ms;
+    }
+  }
+}
+
+@utility v-rise-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: v-rise-in 240ms var(--ease-settle);
+  }
+}
+
+@utility v-fade-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: v-fade-in 120ms var(--ease-settle);
+  }
+}
+
+@utility v-count-up {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (content: "" / "") and (counter-reset: whole round(down, 1 / 2)) {
+      &[data-counts] {
+        display: inline-grid;
+        counter-reset: whole round(down, var(--tenths) / 10) tenth
+          mod(var(--tenths), 10);
+        animation: v-count-up 450ms var(--ease-settle);
+      }
+
+      &[data-counts]::before {
+        grid-area: 1 / 1;
+        content: counter(whole) "." counter(tenth) / "";
+        animation: v-fade-out 450ms step-end forwards;
+      }
+
+      &[data-counts] > * {
+        grid-area: 1 / 1;
+        animation: v-fade-in 450ms step-end;
+      }
+    }
+  }
+}
+
 @layer base {
+  :root {
+    --travel: 1.5rem;
+
+    view-transition-name: none;
+  }
+
+  :root[data-direction="back"] {
+    --travel: -1.5rem;
+  }
+
   html {
     @apply overflow-y-scroll;
   }
@@ -128,5 +204,52 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(fields) {
+  animation: v-slide-out 120ms var(--ease-settle) both;
+}
+
+@keyframes v-slide-in {
+  from {
+    translate: var(--travel);
+    opacity: 0;
+  }
+}
+
+@keyframes v-slide-out {
+  to {
+    translate: calc(var(--travel) * -2 / 3);
+    opacity: 0;
+  }
+}
+
+@keyframes v-rise-in {
+  from {
+    translate: 0 0.25rem;
+    opacity: 0;
+  }
+}
+
+@keyframes v-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes v-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes v-count-up {
+  from {
+    --tenths: 0;
   }
 }
