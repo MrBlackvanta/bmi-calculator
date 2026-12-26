@@ -1,0 +1,79 @@
+"use client";
+
+import {
+  assessBody,
+  BLANK_MEASUREMENTS,
+  LIMIT_MESSAGES,
+  type Measure,
+  measurementsReducer,
+  readBody,
+} from "@/lib";
+import { useReducer, useRef } from "react";
+import MeasureFields from "./measure-fields";
+import ResultPanel from "./result-panel";
+import SettledStatus from "./settled-status";
+import UnitPicker from "./unit-picker";
+import { useEarlyAnswers } from "./use-early-answers";
+
+const MEASURES: readonly Measure[] = ["height", "weight"];
+
+export default function Calculator() {
+  const [measurements, dispatch] = useReducer(
+    measurementsReducer,
+    BLANK_MEASUREMENTS,
+  );
+  const formRef = useRef<HTMLFormElement>(null);
+  useEarlyAnswers(formRef, dispatch);
+
+  const { unit, fields, flagged } = measurements;
+  const messages = LIMIT_MESSAGES[unit];
+  const errors = MEASURES.filter((measure) => flagged[measure]).map(
+    (measure) => messages[measure],
+  );
+  const body = readBody(measurements);
+  const assessment = body && assessBody(body, unit);
+
+  return (
+    <form
+      ref={formRef}
+      aria-labelledby="calculator-title"
+      autoComplete="off"
+      className="flex flex-col gap-6 self-start rounded-card bg-white p-4 shadow-card xs:p-6 md:gap-8 md:p-8 forced-colors:border"
+    >
+      <h2 id="calculator-title" className="text-title">
+        Enter your details below
+      </h2>
+      <UnitPicker
+        unit={unit}
+        onChange={(nextUnit) =>
+          dispatch({ type: "unitChanged", unit: nextUnit })
+        }
+      />
+      <div
+        data-unit={unit}
+        className="grid gap-x-6 gap-y-4 md:gap-y-8 md:data-[unit=metric]:grid-cols-2 xl:gap-y-6"
+      >
+        {MEASURES.map((measure) => (
+          <MeasureFields
+            key={measure}
+            measure={measure}
+            unit={unit}
+            values={fields}
+            error={flagged[measure] ? messages[measure] : undefined}
+            onType={(field, value) => dispatch({ type: "typed", field, value })}
+            onLeave={() => dispatch({ type: "left", measure })}
+          />
+        ))}
+      </div>
+      <ResultPanel assessment={assessment} />
+      <SettledStatus
+        text={
+          errors.join(" ") ||
+          (assessment
+            ? `Your BMI is ${assessment.bmi}, ${assessment.weightClass}. Your ideal weight is between ${assessment.healthyWeight}.`
+            : "")
+        }
+      />
+    </form>
+  );
+}

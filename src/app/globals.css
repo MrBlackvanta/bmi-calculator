@@ -5,6 +5,8 @@
 @source not "../**/*.test.tsx";
 
 @theme {
+  --breakpoint-xs: 23.4375rem;
+
   --color-*: initial;
   --color-white: #ffffff;
   --color-ink: #253347;
@@ -20,6 +22,7 @@
   --color-vermilion: #f24e1e;
   --color-violet: #9747ff;
   --color-yellow: #ffc700;
+  --color-error: #c8370c;
 
   --text-*: initial;
   --text-display: 4rem;
@@ -66,6 +69,26 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility v-hero-backdrop {
+  @apply absolute inset-x-0 top-0 -z-10 h-162.25 rounded-b-panel bg-linear-102/srgb from-white via-glaze to-sky md:h-160 md:bg-linear-114/srgb xl:right-auto xl:h-184.25 xl:w-[calc(50%+17.625rem)] xl:bg-linear-116/srgb;
+}
+
+@utility v-radio {
+  @apply grid size-7.75 shrink-0 cursor-pointer appearance-none place-items-center rounded-full border border-muted bg-white group-hover/unit:border-brand checked:border-transparent checked:bg-halo motion-safe:transition-[background-color,border-color] forced-colors:checked:border-[Highlight];
+
+  &:checked::before {
+    @apply size-3.75 rounded-full bg-brand content-[""] forced-color-adjust-none;
+  }
+}
+
+@utility v-field {
+  @apply flex h-19.25 cursor-text items-center gap-2 rounded-field border border-muted bg-white px-3.75 text-title inset-ring-brand hover:border-brand has-focus:border-brand has-focus:bg-halo/40 has-focus:inset-ring has-aria-invalid:border-error has-aria-invalid:inset-ring-error motion-safe:transition-[background-color,border-color,box-shadow] xs:px-5.75;
+}
+
+@utility v-field-input {
+  @apply w-full min-w-0 bg-transparent text-ink caret-brand placeholder:text-muted focus-visible:outline-transparent;
 }
 
 @layer base {

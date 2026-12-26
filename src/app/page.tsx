@@ -1,7 +1,9 @@
+import { Hero } from "@/views/home";
+
 export default function Home() {
   return (
     <main className="grow">
-      <h1>Body Mass Index Calculator</h1>
+      <Hero />
     </main>
   );
 }
