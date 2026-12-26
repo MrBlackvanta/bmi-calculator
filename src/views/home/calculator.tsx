@@ -38,7 +38,7 @@ export default function Calculator() {
       ref={formRef}
       aria-labelledby="calculator-title"
       autoComplete="off"
-      className="flex flex-col gap-6 self-start rounded-card bg-white p-4 shadow-card xs:p-6 md:gap-8 md:p-8 forced-colors:border"
+      className="flex flex-col gap-6 self-start v-card p-4 xs:p-6 md:gap-8 md:p-8"
     >
       <h2 id="calculator-title" className="text-title">
         Enter your details below
