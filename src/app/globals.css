@@ -71,8 +71,12 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+@utility v-hero-gradient {
+  @apply bg-linear-102/srgb from-white via-glaze to-sky md:bg-linear-114/srgb xl:bg-linear-116/srgb;
+}
+
 @utility v-hero-backdrop {
-  @apply absolute inset-x-0 top-0 -z-10 h-162.25 rounded-b-panel bg-linear-102/srgb from-white via-glaze to-sky md:h-160 md:bg-linear-114/srgb xl:right-auto xl:h-184.25 xl:w-[calc(50%+17.625rem)] xl:bg-linear-116/srgb;
+  @apply absolute inset-x-0 top-0 -z-10 h-162.25 rounded-b-panel md:h-160 xl:right-auto xl:h-184.25 xl:w-[calc(50%+17.625rem)];
 }
 
 @utility v-tips-backdrop {
@@ -81,6 +85,10 @@
 
 @utility v-card {
   @apply rounded-card bg-white shadow-card forced-colors:border;
+}
+
+@utility v-button {
+  @apply inline-block rounded-field bg-brand px-8 py-4 font-semibold text-white hover:bg-ink motion-safe:transition-[background-color] forced-colors:border;
 }
 
 @utility v-radio {

@@ -16,7 +16,7 @@ export default function ResultPanel({ assessment }: ResultPanelProps) {
                 {assessment.bmi}
               </p>
             </div>
-            <p className="text-caption">
+            <p key={assessment.weightClass} className="text-caption">
               Your BMI suggests you’re {assessment.weightClass}. Your ideal
               weight is between{" "}
               <strong className="font-bold">{assessment.healthyWeight}</strong>.
